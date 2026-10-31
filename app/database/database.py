@@ -1,6 +1,9 @@
 import sqlite3
 
-DB_NAME = "agent_memory.db"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DB_NAME = PROJECT_ROOT / "agent_memory.db"
 
 def init_db():
     """Ensures tables are created before inserting or querying."""
