@@ -1,38 +1,39 @@
-import sqlite3
 
-DB_NAME = "agent_memory.db"
+import sys
+from pathlib import Path
 
-def test_insert_and_fetch():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-    # 1. Insert a sample academic task (like an MCA assignment)
-    cursor.execute("""
-        INSERT INTO academic_tasks (title, due_date, category, status)
-        VALUES (?, ?, ?, ?)
-    """, ("Complete Data Structures Assignment 1", "2026-11-15", "Assignment", "Pending"))
+from app.database.database import (
+    init_db,
+    add_academic_task,
+    get_academic_tasks,
+    add_application,
+    get_applications,
+    add_skill,
+    get_skills,
+)
 
-    # 2. Insert a sample placement application
-    cursor.execute("""
-        INSERT INTO applications (company_name, role, status, applied_date, notes)
-        VALUES (?, ?, ?, ?, ?)
-    """, ("TechCorp", "Software Engineer Intern", "Applied", "2026-10-31", "Applied via campus portal"))
 
-    conn.commit()
+def test_database_operations():
+    init_db()
 
-    # 3. Fetch and print all academic tasks
-    print("--- 📚 Academic Tasks in Memory ---")
-    cursor.execute("SELECT * FROM academic_tasks")
-    for row in cursor.fetchall():
-        print(row)
+    print("\n--- Academic Tasks ---")
+    for task in get_academic_tasks():
+        print(task)
 
-    # 4. Fetch and print all applications
-    print("\n--- 💼 Job Applications in Memory ---")
-    cursor.execute("SELECT * FROM applications")
-    for row in cursor.fetchall():
-        print(row)
+    print("\n--- Job Applications ---")
+    for application in get_applications():
+        print(application)
 
-    conn.close()
+    print("\n--- Skills ---")
+    for skill in get_skills():
+        print(skill)
+
+    print("\nDatabase read test completed successfully.")
+
 
 if __name__ == "__main__":
-    test_insert_and_fetch()
+    test_database_operations()

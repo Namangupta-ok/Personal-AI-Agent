@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Personal AI Agent | Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <a href="#dashboard" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>Personal AI <strong>Agent</strong></span>
+            </a>
+
+            <nav class="navigation">
+                <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+                <a class="nav-link" href="#academic">▤ <span>Academic Tasks</span></a>
+                <a class="nav-link" href="#career">◈ <span>Career & Applications</span></a>
+                <a class="nav-link" href="#skills">✧ <span>Skills</span></a>
+                <a class="nav-link" href="#ai-agent">⌘ <span>AI Agent</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="agent-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Agent workspace</strong>
+                        <small id="connection-status">Connecting to API...</small>
+                    </div>
+                </div>
+                <p class="sidebar-note">
+                    Your personal command center for academics and career growth.
+                </p>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                    <h1>Dashboard<span class="accent">.</span></h1>
+                    <p class="subtitle">
+                        Plan smarter. Learn consistently. Move your career forward.
+                    </p>
+                </div>
+
+                <div class="today-card">
+                    <span>LOCAL DATE</span>
+                    <strong id="today-date">Loading date...</strong>
+                </div>
+            </header>
+
+            <section class="stats-grid" aria-label="Dashboard summary">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <div>
+                        <p>Total tasks</p>
+                        <strong id="total-tasks">—</strong>
+                        <small>Academic records</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <p>Pending tasks</p>
+                        <strong id="pending-tasks">—</strong>
+                        <small>Need attention</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">◈</div>
+                    <div>
+                        <p>Applications</p>
+                        <strong id="total-applications">—</strong>
+                        <small>Career tracker</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">✧</div>
+                    <div>
+                        <p>Skills tracked</p>
+                        <strong id="total-skills">—</strong>
+                        <small>Your skill profile</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="hero-grid">
+
+                <article class="agent-hero" id="ai-agent">
+                    <div class="hero-orb">✦</div>
+
+                    <div class="hero-content">
+                        <span class="pill">
+                            <span class="status-dot"></span>
+                            AI PLANNING ENGINE
+                        </span>
+
+                        <h2>Let's make today count.</h2>
+
+                        <p>
+                            Your agent can review your saved tasks, applications,
+                            and skills to generate a personalized action plan.
+                        </p>
+
+                        <button id="generate-plan" class="primary-button">
+                            <span>✦</span> Generate my daily plan
+                        </button>
+
+                        <p class="hero-footnote">
+                            Uses your saved records and Gemini AI.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="panel priorities-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">YOUR WORKLOAD</p>
+                            <h2>Pending priorities</h2>
+                        </div>
+                        <span class="panel-symbol">↗</span>
+                    </div>
+
+                    <div id="priority-list" class="priority-list">
+                        <p class="muted">Loading your tasks...</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <section id="plan-section" class="panel plan-panel" hidden>
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">GEMINI RESPONSE</p>
+                        <h2>Your AI daily plan</h2>
+                    </div>
+
+                    <button id="close-plan" class="icon-button"
+                            aria-label="Close daily plan">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="plan-status" class="plan-status" role="status"></div>
+                <div id="plan-content" class="plan-content"></div>
+
+            </section>
+
+            <section class="content-grid">
+
+                <article class="panel" id="academic">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">STUDY WORKSPACE</p>
+                            <h2>Academic tasks</h2>
+                        </div>
+                        <span class="panel-symbol">▤</span>
+                    </div>
+
+                    <div id="academic-list" class="record-list">
+                        <p class="muted">Loading academic tasks...</p>
+                    </div>
+                </article>
+
+                <article class="panel" id="career">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">CAREER WORKSPACE</p>
+                            <h2>Applications</h2>
+                        </div>
+
+                        <button id="add-application" class="primary-button">
+                            + Add
+                        </button>
+                    </div>
+
+                    <form id="application-form"
+                          class="application-form" hidden>
+
+                        <h3 id="application-form-title">
+                            Add Application
+                        </h3>
+
+                        <input type="hidden" id="application-id">
+
+                        <input
+                            id="company-name"
+                            type="text"
+                            placeholder="Company name"
+                            maxlength="200"
+                            required
+                        >
+
+                        <input
+                            id="application-role"
+                            type="text"
+                            placeholder="Job role"
+                            maxlength="200"
+                            required
+                        >
+
+                        <label for="application-date">Applied date</label>
+
+                        <input
+                            id="application-date"
+                            type="date"
+                        >
+
+                        <label for="application-status">Application status</label>
+
+                        <select id="application-status">
+                            <option>Applied</option>
+                            <option>In Progress</option>
+                            <option>Interview</option>
+                            <option>Accepted</option>
+                            <option>Rejected</option>
+                        </select>
+
+                        <textarea
+                            id="application-notes"
+                            placeholder="Notes (optional)"
+                        ></textarea>
+
+                        <div class="application-form-actions">
+                            <button type="submit" class="primary-button">
+                                Save Application
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-application"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+
+                        <p id="application-message" role="status"></p>
+
+                    </form>
+
+                    <div id="application-list" class="record-list">
+                        <p class="muted">Loading applications...</p>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <section class="bottom-grid">
+
+                <!-- SKILLS SECTION -->
+                <article class="panel" id="skills">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">KEEP IMPROVING</p>
+                            <h2>Your skills</h2>
+                        </div>
+
+                        <button id="add-skill" class="primary-button">
+                            + Add
+                        </button>
+                    </div>
+
+                    <!-- Add / Edit Skill Form -->
+                    <form id="skill-form"
+                          class="application-form"
+                          hidden>
+
+                        <h3 id="skill-form-title">Add Skill</h3>
+
+                        <input type="hidden" id="skill-id">
+
+                        <input
+                            id="skill-name"
+                            type="text"
+                            placeholder="Skill name (e.g. Python)"
+                            maxlength="100"
+                            required
+                        >
+
+                        <label for="skill-level">Proficiency level</label>
+
+                        <select id="skill-level">
+                            <option value="">Select level</option>
+                            <option>Beginner</option>
+                            <option>Basic</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+
+                        <input
+                            id="skill-target-role"
+                            type="text"
+                            placeholder="Target role (optional)"
+                            maxlength="100"
+                        >
+
+                        <div class="application-form-actions">
+
+                            <button type="submit" class="primary-button">
+                                Save Skill
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-skill">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                        <p id="skill-message" role="status"></p>
+
+                    </form>
+
+                    <div id="skills-list" class="record-list">
+                        <p class="muted">Loading skills...</p>
+                    </div>
+
+                </article>
+
+                <!-- SYSTEM STATUS -->
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">SYSTEM HEALTH</p>
+                            <h2>Agent status</h2>
+                        </div>
+                        <span class="panel-symbol">⌘</span>
+                    </div>
+
+                    <div class="system-row">
+                        <span>Backend API</span>
+                        <strong id="api-health" class="state-pending">
+                            Checking...
+                        </strong>
+                    </div>
+
+                    <div class="system-row">
+                        <span>Database records</span>
+                        <strong id="data-health" class="state-pending">
+                            Checking...
+                        </strong>
+                    </div>
+
+                    <div class="system-row">
+                        <span>AI planning</span>
+                        <strong id="ai-health" class="state-pending">
+                            Available on request
+                        </strong>
+                    </div>
+
+                    <p class="system-note">
+                        The agent currently plans on request. Scheduled
+                        background automation will be added in a later phase.
+                    </p>
+                </article>
+
+            </section>
+
+            <footer>
+                Personal AI Placement & Career Management Agent
+                <span>•</span>
+                Local development workspace
+            </footer>
+
+        </main>
+    </div>
+</body>
+</html>
